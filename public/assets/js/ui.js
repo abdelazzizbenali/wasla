@@ -682,8 +682,7 @@ export function kpiCard({ label, value, icon: iconName = 'activity', foot = '', 
       <span class="kpi__label">${esc(label)}</span>
     </div>
     <div class="kpi__value">${value}</div>
-    <div class="kpi__foot">${trendHTML}${foot ? `<span>${foot}</span>` : ''}</div>
-    ${spark}
+    <div class="kpi__foot">${trendHTML}${foot ? `<span class="kpi__foot-text" title="${esc(foot)}">${foot}</span>` : ''}${spark}</div>
   </article>`;
 }
 
