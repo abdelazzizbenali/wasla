@@ -1,0 +1,33 @@
+<?php
+/**
+ * Copy to config.local.php and edit — this file is never committed.
+ *
+ *   cp config.local.php.example config.local.php
+ *
+ * Anything not overridden keeps the defaults from config.php.
+ */
+
+declare(strict_types=1);
+
+return [
+    // switch from the zero-config SQLite demo to MySQL 8
+    'driver' => 'mysql',
+
+    'mysql' => [
+        'host'     => '127.0.0.1',
+        'port'     => 3306,
+        'database' => 'transit_db',
+        'user'     => 'root',
+        'password' => 'secret',
+        'charset'  => 'utf8mb4',
+    ],
+
+    'app' => [
+        'operator' => 'ETUSA · Algiers Public Transport',
+        'currency' => 'DZD',
+        'timezone' => 'Africa/Algiers',
+        // the schema already exists in MySQL → don't let the demo seeder
+        // recreate it on the first request
+        'auto_provision' => false,
+    ],
+];

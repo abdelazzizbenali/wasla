@@ -1,0 +1,22 @@
+{
+  "name": "transit-ops",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TransitOps — public transportation management platform (PHP backend + SPA frontend) for transit_db",
+  "type": "module",
+  "scripts": {
+    "start": "node bin/serve.mjs",
+    "dev": "node bin/serve.mjs",
+    "php": "node bin/php.mjs",
+    "migrate": "node bin/php.mjs db/migrate.php",
+    "seed": "node bin/php.mjs db/seed.php",
+    "reset": "rm -f var/transit.sqlite && node bin/php.mjs db/migrate.php"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@php-wasm/node": "^3.1.54",
+    "@php-wasm/universal": "^3.1.54"
+  }
+}
