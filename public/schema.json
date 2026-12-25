@@ -1,0 +1,1854 @@
+{
+  "transport_modes": {
+    "fields": {
+      "mode_id": {
+        "type": "TINYINT",
+        "auto": true,
+        "required": false
+      },
+      "code": {
+        "type": "VARCHAR(20)",
+        "auto": false,
+        "required": true
+      },
+      "name": {
+        "type": "VARCHAR(60)",
+        "auto": false,
+        "required": true
+      },
+      "icon": {
+        "type": "VARCHAR(100)",
+        "auto": false,
+        "required": false
+      },
+      "is_active": {
+        "type": "BOOLEAN",
+        "auto": false,
+        "required": false
+      }
+    },
+    "pk": [
+      "mode_id"
+    ]
+  },
+  "zones": {
+    "fields": {
+      "zone_id": {
+        "type": "SMALLINT",
+        "auto": true,
+        "required": false
+      },
+      "name": {
+        "type": "VARCHAR(80)",
+        "auto": false,
+        "required": true
+      },
+      "description": {
+        "type": "VARCHAR(255)",
+        "auto": false,
+        "required": false
+      }
+    },
+    "pk": [
+      "zone_id"
+    ]
+  },
+  "stops": {
+    "fields": {
+      "stop_id": {
+        "type": "INT",
+        "auto": true,
+        "required": false
+      },
+      "code": {
+        "type": "VARCHAR(20)",
+        "auto": false,
+        "required": true
+      },
+      "name": {
+        "type": "VARCHAR(120)",
+        "auto": false,
+        "required": true
+      },
+      "stop_type": {
+        "type": "ENUM('stop','station','terminal','port')",
+        "auto": false,
+        "required": false
+      },
+      "parent_stop_id": {
+        "type": "INT",
+        "auto": false,
+        "required": false
+      },
+      "zone_id": {
+        "type": "SMALLINT",
+        "auto": false,
+        "required": false
+      },
+      "latitude": {
+        "type": "DECIMAL(9,6)",
+        "auto": false,
+        "required": true
+      },
+      "longitude": {
+        "type": "DECIMAL(9,6)",
+        "auto": false,
+        "required": true
+      },
+      "address": {
+        "type": "VARCHAR(255)",
+        "auto": false,
+        "required": false
+      },
+      "wheelchair_accessible": {
+        "type": "BOOLEAN",
+        "auto": false,
+        "required": false
+      },
+      "has_shelter": {
+        "type": "BOOLEAN",
+        "auto": false,
+        "required": false
+      },
+      "has_ticket_machine": {
+        "type": "BOOLEAN",
+        "auto": false,
+        "required": false
+      },
+      "is_active": {
+        "type": "BOOLEAN",
+        "auto": false,
+        "required": false
+      }
+    },
+    "pk": [
+      "stop_id"
+    ]
+  },
+  "routes": {
+    "fields": {
+      "route_id": {
+        "type": "INT",
+        "auto": true,
+        "required": false
+      },
+      "mode_id": {
+        "type": "TINYINT",
+        "auto": false,
+        "required": true
+      },
+      "short_name": {
+        "type": "VARCHAR(20)",
+        "auto": false,
+        "required": true
+      },
+      "long_name": {
+        "type": "VARCHAR(160)",
+        "auto": false,
+        "required": true
+      },
+      "color": {
+        "type": "CHAR(7)",
+        "auto": false,
+        "required": false
+      },
+      "text_color": {
+        "type": "CHAR(7)",
+        "auto": false,
+        "required": false
+      },
+      "description": {
+        "type": "VARCHAR(255)",
+        "auto": false,
+        "required": false
+      },
+      "is_active": {
+        "type": "BOOLEAN",
+        "auto": false,
+        "required": false
+      }
+    },
+    "pk": [
+      "route_id"
+    ]
+  },
+  "route_stops": {
+    "fields": {
+      "route_id": {
+        "type": "INT",
+        "auto": false,
+        "required": true
+      },
+      "direction_id": {
+        "type": "TINYINT",
+        "auto": false,
+        "required": false
+      },
+      "stop_sequence": {
+        "type": "SMALLINT",
+        "auto": false,
+        "required": true
+      },
+      "stop_id": {
+        "type": "INT",
+        "auto": false,
+        "required": true
+      },
+      "distance_from_start_km": {
+        "type": "DECIMAL(7,3)",
+        "auto": false,
+        "required": false
+      }
+    },
+    "pk": [
+      "route_id",
+      "direction_id",
+      "stop_sequence"
+    ]
+  },
+  "service_calendars": {
+    "fields": {
+      "service_id": {
+        "type": "INT",
+        "auto": true,
+        "required": false
+      },
+      "name": {
+        "type": "VARCHAR(80)",
+        "auto": false,
+        "required": true
+      },
+      "monday": {
+        "type": "BOOLEAN",
+        "auto": false,
+        "required": false
+      },
+      "tuesday": {
+        "type": "BOOLEAN",
+        "auto": false,
+        "required": false
+      },
+      "wednesday": {
+        "type": "BOOLEAN",
+        "auto": false,
+        "required": false
+      },
+      "thursday": {
+        "type": "BOOLEAN",
+        "auto": false,
+        "required": false
+      },
+      "friday": {
+        "type": "BOOLEAN",
+        "auto": false,
+        "required": false
+      },
+      "saturday": {
+        "type": "BOOLEAN",
+        "auto": false,
+        "required": false
+      },
+      "sunday": {
+        "type": "BOOLEAN",
+        "auto": false,
+        "required": false
+      },
+      "start_date": {
+        "type": "DATE",
+        "auto": false,
+        "required": true
+      },
+      "end_date": {
+        "type": "DATE",
+        "auto": false,
+        "required": true
+      }
+    },
+    "pk": [
+      "service_id"
+    ]
+  },
+  "service_exceptions": {
+    "fields": {
+      "service_id": {
+        "type": "INT",
+        "auto": false,
+        "required": true
+      },
+      "exception_date": {
+        "type": "DATE",
+        "auto": false,
+        "required": true
+      },
+      "exception_type": {
+        "type": "ENUM('added','removed')",
+        "auto": false,
+        "required": true
+      }
+    },
+    "pk": [
+      "service_id",
+      "exception_date"
+    ]
+  },
+  "roles": {
+    "fields": {
+      "role_id": {
+        "type": "TINYINT",
+        "auto": true,
+        "required": false
+      },
+      "name": {
+        "type": "VARCHAR(50)",
+        "auto": false,
+        "required": true
+      },
+      "description": {
+        "type": "VARCHAR(255)",
+        "auto": false,
+        "required": false
+      }
+    },
+    "pk": [
+      "role_id"
+    ]
+  },
+  "employees": {
+    "fields": {
+      "employee_id": {
+        "type": "INT",
+        "auto": true,
+        "required": false
+      },
+      "role_id": {
+        "type": "TINYINT",
+        "auto": false,
+        "required": true
+      },
+      "employee_number": {
+        "type": "VARCHAR(20)",
+        "auto": false,
+        "required": true
+      },
+      "first_name": {
+        "type": "VARCHAR(80)",
+        "auto": false,
+        "required": true
+      },
+      "last_name": {
+        "type": "VARCHAR(80)",
+        "auto": false,
+        "required": true
+      },
+      "email": {
+        "type": "VARCHAR(190)",
+        "auto": false,
+        "required": true
+      },
+      "phone": {
+        "type": "VARCHAR(30)",
+        "auto": false,
+        "required": false
+      },
+      "password_hash": {
+        "type": "VARCHAR(255)",
+        "auto": false,
+        "required": false
+      },
+      "license_number": {
+        "type": "VARCHAR(50)",
+        "auto": false,
+        "required": false
+      },
+      "license_expiry": {
+        "type": "DATE",
+        "auto": false,
+        "required": false
+      },
+      "hire_date": {
+        "type": "DATE",
+        "auto": false,
+        "required": true
+      },
+      "status": {
+        "type": "ENUM('active','on_leave','suspended','terminated')",
+        "auto": false,
+        "required": false
+      },
+      "created_at": {
+        "type": "TIMESTAMP",
+        "auto": true,
+        "required": false
+      }
+    },
+    "pk": [
+      "employee_id"
+    ]
+  },
+  "vehicle_types": {
+    "fields": {
+      "type_id": {
+        "type": "SMALLINT",
+        "auto": true,
+        "required": false
+      },
+      "mode_id": {
+        "type": "TINYINT",
+        "auto": false,
+        "required": true
+      },
+      "name": {
+        "type": "VARCHAR(80)",
+        "auto": false,
+        "required": true
+      },
+      "manufacturer": {
+        "type": "VARCHAR(80)",
+        "auto": false,
+        "required": false
+      },
+      "model": {
+        "type": "VARCHAR(80)",
+        "auto": false,
+        "required": false
+      },
+      "seats": {
+        "type": "SMALLINT",
+        "auto": false,
+        "required": false
+      },
+      "standing_places": {
+        "type": "SMALLINT",
+        "auto": false,
+        "required": false
+      },
+      "energy": {
+        "type": "ENUM('diesel','electric','hybrid','gas','hydrogen','other')",
+        "auto": false,
+        "required": false
+      }
+    },
+    "pk": [
+      "type_id"
+    ]
+  },
+  "vehicles": {
+    "fields": {
+      "vehicle_id": {
+        "type": "INT",
+        "auto": true,
+        "required": false
+      },
+      "type_id": {
+        "type": "SMALLINT",
+        "auto": false,
+        "required": true
+      },
+      "fleet_number": {
+        "type": "VARCHAR(20)",
+        "auto": false,
+        "required": true
+      },
+      "plate_number": {
+        "type": "VARCHAR(20)",
+        "auto": false,
+        "required": false
+      },
+      "acquisition_date": {
+        "type": "DATE",
+        "auto": false,
+        "required": false
+      },
+      "wheelchair_accessible": {
+        "type": "BOOLEAN",
+        "auto": false,
+        "required": false
+      },
+      "has_wifi": {
+        "type": "BOOLEAN",
+        "auto": false,
+        "required": false
+      },
+      "has_air_conditioning": {
+        "type": "BOOLEAN",
+        "auto": false,
+        "required": false
+      },
+      "status": {
+        "type": "ENUM('in_service','maintenance','out_of_service','retired')",
+        "auto": false,
+        "required": false
+      },
+      "odometer_km": {
+        "type": "INT",
+        "auto": false,
+        "required": false
+      }
+    },
+    "pk": [
+      "vehicle_id"
+    ]
+  },
+  "maintenance_records": {
+    "fields": {
+      "maintenance_id": {
+        "type": "INT",
+        "auto": true,
+        "required": false
+      },
+      "vehicle_id": {
+        "type": "INT",
+        "auto": false,
+        "required": true
+      },
+      "performed_by": {
+        "type": "INT",
+        "auto": false,
+        "required": false
+      },
+      "maintenance_type": {
+        "type": "ENUM('preventive','corrective','inspection','cleaning')",
+        "auto": false,
+        "required": true
+      },
+      "description": {
+        "type": "TEXT",
+        "auto": false,
+        "required": false
+      },
+      "cost": {
+        "type": "DECIMAL(12,2)",
+        "auto": false,
+        "required": false
+      },
+      "started_at": {
+        "type": "DATETIME",
+        "auto": false,
+        "required": true
+      },
+      "finished_at": {
+        "type": "DATETIME",
+        "auto": false,
+        "required": false
+      },
+      "next_due_date": {
+        "type": "DATE",
+        "auto": false,
+        "required": false
+      }
+    },
+    "pk": [
+      "maintenance_id"
+    ]
+  },
+  "trips": {
+    "fields": {
+      "trip_id": {
+        "type": "INT",
+        "auto": true,
+        "required": false
+      },
+      "route_id": {
+        "type": "INT",
+        "auto": false,
+        "required": true
+      },
+      "service_id": {
+        "type": "INT",
+        "auto": false,
+        "required": true
+      },
+      "direction_id": {
+        "type": "TINYINT",
+        "auto": false,
+        "required": false
+      },
+      "headsign": {
+        "type": "VARCHAR(120)",
+        "auto": false,
+        "required": false
+      },
+      "vehicle_id": {
+        "type": "INT",
+        "auto": false,
+        "required": false
+      },
+      "driver_id": {
+        "type": "INT",
+        "auto": false,
+        "required": false
+      },
+      "wheelchair_accessible": {
+        "type": "BOOLEAN",
+        "auto": false,
+        "required": false
+      },
+      "bikes_allowed": {
+        "type": "BOOLEAN",
+        "auto": false,
+        "required": false
+      },
+      "is_reservable": {
+        "type": "BOOLEAN",
+        "auto": false,
+        "required": false
+      }
+    },
+    "pk": [
+      "trip_id"
+    ]
+  },
+  "stop_times": {
+    "fields": {
+      "trip_id": {
+        "type": "INT",
+        "auto": false,
+        "required": true
+      },
+      "stop_sequence": {
+        "type": "SMALLINT",
+        "auto": false,
+        "required": true
+      },
+      "stop_id": {
+        "type": "INT",
+        "auto": false,
+        "required": true
+      },
+      "arrival_time": {
+        "type": "TIME",
+        "auto": false,
+        "required": true
+      },
+      "departure_time": {
+        "type": "TIME",
+        "auto": false,
+        "required": true
+      },
+      "platform": {
+        "type": "VARCHAR(10)",
+        "auto": false,
+        "required": false
+      }
+    },
+    "pk": [
+      "trip_id",
+      "stop_sequence"
+    ]
+  },
+  "vehicle_positions": {
+    "fields": {
+      "position_id": {
+        "type": "BIGINT",
+        "auto": true,
+        "required": false
+      },
+      "vehicle_id": {
+        "type": "INT",
+        "auto": false,
+        "required": true
+      },
+      "trip_id": {
+        "type": "INT",
+        "auto": false,
+        "required": false
+      },
+      "latitude": {
+        "type": "DECIMAL(9,6)",
+        "auto": false,
+        "required": true
+      },
+      "longitude": {
+        "type": "DECIMAL(9,6)",
+        "auto": false,
+        "required": true
+      },
+      "speed_kmh": {
+        "type": "DECIMAL(5,1)",
+        "auto": false,
+        "required": false
+      },
+      "occupancy": {
+        "type": "ENUM('empty','many_seats','few_seats','standing_only','full')",
+        "auto": false,
+        "required": false
+      },
+      "delay_seconds": {
+        "type": "INT",
+        "auto": false,
+        "required": false
+      },
+      "recorded_at": {
+        "type": "DATETIME(3)",
+        "auto": false,
+        "required": false
+      }
+    },
+    "pk": [
+      "position_id"
+    ]
+  },
+  "customer_categories": {
+    "fields": {
+      "category_id": {
+        "type": "TINYINT",
+        "auto": true,
+        "required": false
+      },
+      "name": {
+        "type": "VARCHAR(60)",
+        "auto": false,
+        "required": true
+      },
+      "discount_percent": {
+        "type": "DECIMAL(5,2)",
+        "auto": false,
+        "required": false
+      },
+      "requires_proof": {
+        "type": "BOOLEAN",
+        "auto": false,
+        "required": false
+      }
+    },
+    "pk": [
+      "category_id"
+    ]
+  },
+  "customers": {
+    "fields": {
+      "customer_id": {
+        "type": "INT",
+        "auto": true,
+        "required": false
+      },
+      "category_id": {
+        "type": "TINYINT",
+        "auto": false,
+        "required": false
+      },
+      "email": {
+        "type": "VARCHAR(190)",
+        "auto": false,
+        "required": true
+      },
+      "password_hash": {
+        "type": "VARCHAR(255)",
+        "auto": false,
+        "required": true
+      },
+      "first_name": {
+        "type": "VARCHAR(80)",
+        "auto": false,
+        "required": true
+      },
+      "last_name": {
+        "type": "VARCHAR(80)",
+        "auto": false,
+        "required": true
+      },
+      "phone": {
+        "type": "VARCHAR(30)",
+        "auto": false,
+        "required": false
+      },
+      "birth_date": {
+        "type": "DATE",
+        "auto": false,
+        "required": false
+      },
+      "preferred_language": {
+        "type": "CHAR(2)",
+        "auto": false,
+        "required": false
+      },
+      "accepts_marketing": {
+        "type": "BOOLEAN",
+        "auto": false,
+        "required": false
+      },
+      "status": {
+        "type": "ENUM('pending','active','suspended','closed')",
+        "auto": false,
+        "required": false
+      },
+      "email_verified_at": {
+        "type": "DATETIME",
+        "auto": false,
+        "required": false
+      },
+      "category_verified_at": {
+        "type": "DATETIME",
+        "auto": false,
+        "required": false
+      },
+      "last_login_at": {
+        "type": "DATETIME",
+        "auto": false,
+        "required": false
+      },
+      "created_at": {
+        "type": "TIMESTAMP",
+        "auto": true,
+        "required": false
+      },
+      "updated_at": {
+        "type": "TIMESTAMP",
+        "auto": true,
+        "required": false
+      }
+    },
+    "pk": [
+      "customer_id"
+    ]
+  },
+  "customer_addresses": {
+    "fields": {
+      "address_id": {
+        "type": "INT",
+        "auto": true,
+        "required": false
+      },
+      "customer_id": {
+        "type": "INT",
+        "auto": false,
+        "required": true
+      },
+      "label": {
+        "type": "VARCHAR(40)",
+        "auto": false,
+        "required": false
+      },
+      "street": {
+        "type": "VARCHAR(200)",
+        "auto": false,
+        "required": true
+      },
+      "city": {
+        "type": "VARCHAR(100)",
+        "auto": false,
+        "required": true
+      },
+      "postal_code": {
+        "type": "VARCHAR(20)",
+        "auto": false,
+        "required": false
+      },
+      "country": {
+        "type": "VARCHAR(80)",
+        "auto": false,
+        "required": true
+      },
+      "is_default": {
+        "type": "BOOLEAN",
+        "auto": false,
+        "required": false
+      }
+    },
+    "pk": [
+      "address_id"
+    ]
+  },
+  "payment_methods": {
+    "fields": {
+      "method_id": {
+        "type": "INT",
+        "auto": true,
+        "required": false
+      },
+      "customer_id": {
+        "type": "INT",
+        "auto": false,
+        "required": true
+      },
+      "method_type": {
+        "type": "ENUM('card','bank_transfer','mobile_wallet','cash')",
+        "auto": false,
+        "required": true
+      },
+      "provider": {
+        "type": "VARCHAR(60)",
+        "auto": false,
+        "required": false
+      },
+      "last4": {
+        "type": "CHAR(4)",
+        "auto": false,
+        "required": false
+      },
+      "expiry_month": {
+        "type": "TINYINT",
+        "auto": false,
+        "required": false
+      },
+      "expiry_year": {
+        "type": "SMALLINT",
+        "auto": false,
+        "required": false
+      },
+      "is_default": {
+        "type": "BOOLEAN",
+        "auto": false,
+        "required": false
+      },
+      "created_at": {
+        "type": "TIMESTAMP",
+        "auto": true,
+        "required": false
+      }
+    },
+    "pk": [
+      "method_id"
+    ]
+  },
+  "favorites": {
+    "fields": {
+      "favorite_id": {
+        "type": "INT",
+        "auto": true,
+        "required": false
+      },
+      "customer_id": {
+        "type": "INT",
+        "auto": false,
+        "required": true
+      },
+      "route_id": {
+        "type": "INT",
+        "auto": false,
+        "required": false
+      },
+      "stop_id": {
+        "type": "INT",
+        "auto": false,
+        "required": false
+      },
+      "created_at": {
+        "type": "TIMESTAMP",
+        "auto": true,
+        "required": false
+      }
+    },
+    "pk": [
+      "favorite_id"
+    ]
+  },
+  "notifications": {
+    "fields": {
+      "notification_id": {
+        "type": "INT",
+        "auto": true,
+        "required": false
+      },
+      "customer_id": {
+        "type": "INT",
+        "auto": false,
+        "required": true
+      },
+      "type": {
+        "type": "ENUM('alert','ticket','payment','promo','account','support')",
+        "auto": false,
+        "required": true
+      },
+      "title": {
+        "type": "VARCHAR(150)",
+        "auto": false,
+        "required": true
+      },
+      "message": {
+        "type": "TEXT",
+        "auto": false,
+        "required": true
+      },
+      "is_read": {
+        "type": "BOOLEAN",
+        "auto": false,
+        "required": false
+      },
+      "created_at": {
+        "type": "TIMESTAMP",
+        "auto": true,
+        "required": false
+      }
+    },
+    "pk": [
+      "notification_id"
+    ]
+  },
+  "fare_products": {
+    "fields": {
+      "product_id": {
+        "type": "INT",
+        "auto": true,
+        "required": false
+      },
+      "code": {
+        "type": "VARCHAR(30)",
+        "auto": false,
+        "required": true
+      },
+      "name": {
+        "type": "VARCHAR(100)",
+        "auto": false,
+        "required": true
+      },
+      "product_type": {
+        "type": "ENUM('single','return','multi_ride','day_pass','week_pass','month_pass','year_pass')",
+        "auto": false,
+        "required": true
+      },
+      "mode_id": {
+        "type": "TINYINT",
+        "auto": false,
+        "required": false
+      },
+      "validity_minutes": {
+        "type": "INT",
+        "auto": false,
+        "required": false
+      },
+      "validity_days": {
+        "type": "SMALLINT",
+        "auto": false,
+        "required": false
+      },
+      "max_rides": {
+        "type": "SMALLINT",
+        "auto": false,
+        "required": false
+      },
+      "base_price": {
+        "type": "DECIMAL(10,2)",
+        "auto": false,
+        "required": true
+      },
+      "is_zone_based": {
+        "type": "BOOLEAN",
+        "auto": false,
+        "required": false
+      },
+      "is_active": {
+        "type": "BOOLEAN",
+        "auto": false,
+        "required": false
+      }
+    },
+    "pk": [
+      "product_id"
+    ]
+  },
+  "zone_fares": {
+    "fields": {
+      "product_id": {
+        "type": "INT",
+        "auto": false,
+        "required": true
+      },
+      "origin_zone_id": {
+        "type": "SMALLINT",
+        "auto": false,
+        "required": true
+      },
+      "destination_zone_id": {
+        "type": "SMALLINT",
+        "auto": false,
+        "required": true
+      },
+      "price": {
+        "type": "DECIMAL(10,2)",
+        "auto": false,
+        "required": true
+      }
+    },
+    "pk": [
+      "product_id",
+      "origin_zone_id",
+      "destination_zone_id"
+    ]
+  },
+  "promotions": {
+    "fields": {
+      "promo_id": {
+        "type": "INT",
+        "auto": true,
+        "required": false
+      },
+      "code": {
+        "type": "VARCHAR(30)",
+        "auto": false,
+        "required": true
+      },
+      "description": {
+        "type": "VARCHAR(255)",
+        "auto": false,
+        "required": false
+      },
+      "discount_type": {
+        "type": "ENUM('percent','fixed')",
+        "auto": false,
+        "required": true
+      },
+      "discount_value": {
+        "type": "DECIMAL(10,2)",
+        "auto": false,
+        "required": true
+      },
+      "valid_from": {
+        "type": "DATETIME",
+        "auto": false,
+        "required": true
+      },
+      "valid_until": {
+        "type": "DATETIME",
+        "auto": false,
+        "required": true
+      },
+      "max_uses": {
+        "type": "INT",
+        "auto": false,
+        "required": false
+      },
+      "used_count": {
+        "type": "INT",
+        "auto": false,
+        "required": false
+      },
+      "is_active": {
+        "type": "BOOLEAN",
+        "auto": false,
+        "required": false
+      }
+    },
+    "pk": [
+      "promo_id"
+    ]
+  },
+  "smart_cards": {
+    "fields": {
+      "card_id": {
+        "type": "INT",
+        "auto": true,
+        "required": false
+      },
+      "customer_id": {
+        "type": "INT",
+        "auto": false,
+        "required": false
+      },
+      "card_number": {
+        "type": "VARCHAR(30)",
+        "auto": false,
+        "required": true
+      },
+      "balance": {
+        "type": "DECIMAL(10,2)",
+        "auto": false,
+        "required": false
+      },
+      "status": {
+        "type": "ENUM('inactive','active','blocked','lost','expired')",
+        "auto": false,
+        "required": false
+      },
+      "issued_at": {
+        "type": "DATETIME",
+        "auto": false,
+        "required": false
+      },
+      "expires_at": {
+        "type": "DATE",
+        "auto": false,
+        "required": false
+      }
+    },
+    "pk": [
+      "card_id"
+    ]
+  },
+  "card_transactions": {
+    "fields": {
+      "transaction_id": {
+        "type": "BIGINT",
+        "auto": true,
+        "required": false
+      },
+      "card_id": {
+        "type": "INT",
+        "auto": false,
+        "required": true
+      },
+      "tx_type": {
+        "type": "ENUM('topup','fare','refund','adjustment')",
+        "auto": false,
+        "required": true
+      },
+      "amount": {
+        "type": "DECIMAL(10,2)",
+        "auto": false,
+        "required": true
+      },
+      "balance_after": {
+        "type": "DECIMAL(10,2)",
+        "auto": false,
+        "required": true
+      },
+      "reference": {
+        "type": "VARCHAR(100)",
+        "auto": false,
+        "required": false
+      },
+      "created_at": {
+        "type": "TIMESTAMP",
+        "auto": true,
+        "required": false
+      }
+    },
+    "pk": [
+      "transaction_id"
+    ]
+  },
+  "orders": {
+    "fields": {
+      "order_id": {
+        "type": "BIGINT",
+        "auto": true,
+        "required": false
+      },
+      "order_number": {
+        "type": "VARCHAR(30)",
+        "auto": false,
+        "required": true
+      },
+      "customer_id": {
+        "type": "INT",
+        "auto": false,
+        "required": false
+      },
+      "guest_email": {
+        "type": "VARCHAR(190)",
+        "auto": false,
+        "required": false
+      },
+      "promo_id": {
+        "type": "INT",
+        "auto": false,
+        "required": false
+      },
+      "currency_code": {
+        "type": "CHAR(3)",
+        "auto": false,
+        "required": true
+      },
+      "subtotal": {
+        "type": "DECIMAL(12,2)",
+        "auto": false,
+        "required": true
+      },
+      "discount_total": {
+        "type": "DECIMAL(12,2)",
+        "auto": false,
+        "required": false
+      },
+      "total": {
+        "type": "DECIMAL(12,2)",
+        "auto": false,
+        "required": true
+      },
+      "status": {
+        "type": "ENUM('pending','paid','cancelled','refunded','partially_refunded','failed')",
+        "auto": false,
+        "required": false
+      },
+      "channel": {
+        "type": "ENUM('web','mobile_app','kiosk','counter','agent')",
+        "auto": false,
+        "required": false
+      },
+      "created_at": {
+        "type": "TIMESTAMP",
+        "auto": true,
+        "required": false
+      }
+    },
+    "pk": [
+      "order_id"
+    ]
+  },
+  "tickets": {
+    "fields": {
+      "ticket_id": {
+        "type": "BIGINT",
+        "auto": true,
+        "required": false
+      },
+      "order_id": {
+        "type": "BIGINT",
+        "auto": false,
+        "required": true
+      },
+      "product_id": {
+        "type": "INT",
+        "auto": false,
+        "required": true
+      },
+      "customer_id": {
+        "type": "INT",
+        "auto": false,
+        "required": false
+      },
+      "card_id": {
+        "type": "INT",
+        "auto": false,
+        "required": false
+      },
+      "qr_code": {
+        "type": "CHAR(36)",
+        "auto": false,
+        "required": true
+      },
+      "origin_stop_id": {
+        "type": "INT",
+        "auto": false,
+        "required": false
+      },
+      "destination_stop_id": {
+        "type": "INT",
+        "auto": false,
+        "required": false
+      },
+      "trip_id": {
+        "type": "INT",
+        "auto": false,
+        "required": false
+      },
+      "seat_number": {
+        "type": "VARCHAR(10)",
+        "auto": false,
+        "required": false
+      },
+      "travel_date": {
+        "type": "DATE",
+        "auto": false,
+        "required": false
+      },
+      "valid_from": {
+        "type": "DATETIME",
+        "auto": false,
+        "required": false
+      },
+      "valid_until": {
+        "type": "DATETIME",
+        "auto": false,
+        "required": false
+      },
+      "rides_remaining": {
+        "type": "SMALLINT",
+        "auto": false,
+        "required": false
+      },
+      "price_paid": {
+        "type": "DECIMAL(10,2)",
+        "auto": false,
+        "required": true
+      },
+      "status": {
+        "type": "ENUM('issued','active','used','expired','cancelled','refunded')",
+        "auto": false,
+        "required": false
+      },
+      "created_at": {
+        "type": "TIMESTAMP",
+        "auto": true,
+        "required": false
+      }
+    },
+    "pk": [
+      "ticket_id"
+    ]
+  },
+  "validations": {
+    "fields": {
+      "validation_id": {
+        "type": "BIGINT",
+        "auto": true,
+        "required": false
+      },
+      "ticket_id": {
+        "type": "BIGINT",
+        "auto": false,
+        "required": true
+      },
+      "stop_id": {
+        "type": "INT",
+        "auto": false,
+        "required": false
+      },
+      "vehicle_id": {
+        "type": "INT",
+        "auto": false,
+        "required": false
+      },
+      "validation_type": {
+        "type": "ENUM('entry','exit','inspection')",
+        "auto": false,
+        "required": false
+      },
+      "result": {
+        "type": "ENUM('accepted','rejected')",
+        "auto": false,
+        "required": false
+      },
+      "reject_reason": {
+        "type": "VARCHAR(100)",
+        "auto": false,
+        "required": false
+      },
+      "validated_at": {
+        "type": "DATETIME",
+        "auto": false,
+        "required": false
+      }
+    },
+    "pk": [
+      "validation_id"
+    ]
+  },
+  "payments": {
+    "fields": {
+      "payment_id": {
+        "type": "BIGINT",
+        "auto": true,
+        "required": false
+      },
+      "order_id": {
+        "type": "BIGINT",
+        "auto": false,
+        "required": true
+      },
+      "method_id": {
+        "type": "INT",
+        "auto": false,
+        "required": false
+      },
+      "payment_type": {
+        "type": "ENUM('card','bank_transfer','mobile_wallet','cash','smart_card_balance')",
+        "auto": false,
+        "required": true
+      },
+      "amount": {
+        "type": "DECIMAL(12,2)",
+        "auto": false,
+        "required": true
+      },
+      "currency_code": {
+        "type": "CHAR(3)",
+        "auto": false,
+        "required": true
+      },
+      "status": {
+        "type": "ENUM('pending','succeeded','failed','cancelled')",
+        "auto": false,
+        "required": false
+      },
+      "gateway_reference": {
+        "type": "VARCHAR(120)",
+        "auto": false,
+        "required": false
+      },
+      "paid_at": {
+        "type": "DATETIME",
+        "auto": false,
+        "required": false
+      },
+      "created_at": {
+        "type": "TIMESTAMP",
+        "auto": true,
+        "required": false
+      }
+    },
+    "pk": [
+      "payment_id"
+    ]
+  },
+  "refunds": {
+    "fields": {
+      "refund_id": {
+        "type": "BIGINT",
+        "auto": true,
+        "required": false
+      },
+      "payment_id": {
+        "type": "BIGINT",
+        "auto": false,
+        "required": true
+      },
+      "ticket_id": {
+        "type": "BIGINT",
+        "auto": false,
+        "required": false
+      },
+      "amount": {
+        "type": "DECIMAL(12,2)",
+        "auto": false,
+        "required": true
+      },
+      "reason": {
+        "type": "VARCHAR(255)",
+        "auto": false,
+        "required": false
+      },
+      "status": {
+        "type": "ENUM('requested','approved','rejected','processed')",
+        "auto": false,
+        "required": false
+      },
+      "processed_by": {
+        "type": "INT",
+        "auto": false,
+        "required": false
+      },
+      "created_at": {
+        "type": "TIMESTAMP",
+        "auto": true,
+        "required": false
+      }
+    },
+    "pk": [
+      "refund_id"
+    ]
+  },
+  "subscriptions": {
+    "fields": {
+      "subscription_id": {
+        "type": "INT",
+        "auto": true,
+        "required": false
+      },
+      "customer_id": {
+        "type": "INT",
+        "auto": false,
+        "required": true
+      },
+      "product_id": {
+        "type": "INT",
+        "auto": false,
+        "required": true
+      },
+      "method_id": {
+        "type": "INT",
+        "auto": false,
+        "required": false
+      },
+      "start_date": {
+        "type": "DATE",
+        "auto": false,
+        "required": true
+      },
+      "next_renewal_date": {
+        "type": "DATE",
+        "auto": false,
+        "required": false
+      },
+      "status": {
+        "type": "ENUM('active','paused','cancelled','expired')",
+        "auto": false,
+        "required": false
+      },
+      "created_at": {
+        "type": "TIMESTAMP",
+        "auto": true,
+        "required": false
+      }
+    },
+    "pk": [
+      "subscription_id"
+    ]
+  },
+  "service_alerts": {
+    "fields": {
+      "alert_id": {
+        "type": "INT",
+        "auto": true,
+        "required": false
+      },
+      "mode_id": {
+        "type": "TINYINT",
+        "auto": false,
+        "required": false
+      },
+      "route_id": {
+        "type": "INT",
+        "auto": false,
+        "required": false
+      },
+      "stop_id": {
+        "type": "INT",
+        "auto": false,
+        "required": false
+      },
+      "severity": {
+        "type": "ENUM('info','minor','major','critical')",
+        "auto": false,
+        "required": false
+      },
+      "cause": {
+        "type": "ENUM('maintenance','accident','weather','strike','technical','event','other')",
+        "auto": false,
+        "required": false
+      },
+      "title": {
+        "type": "VARCHAR(160)",
+        "auto": false,
+        "required": true
+      },
+      "description": {
+        "type": "TEXT",
+        "auto": false,
+        "required": false
+      },
+      "starts_at": {
+        "type": "DATETIME",
+        "auto": false,
+        "required": true
+      },
+      "ends_at": {
+        "type": "DATETIME",
+        "auto": false,
+        "required": false
+      },
+      "created_by": {
+        "type": "INT",
+        "auto": false,
+        "required": false
+      },
+      "created_at": {
+        "type": "TIMESTAMP",
+        "auto": true,
+        "required": false
+      }
+    },
+    "pk": [
+      "alert_id"
+    ]
+  },
+  "support_tickets": {
+    "fields": {
+      "support_id": {
+        "type": "INT",
+        "auto": true,
+        "required": false
+      },
+      "customer_id": {
+        "type": "INT",
+        "auto": false,
+        "required": false
+      },
+      "contact_email": {
+        "type": "VARCHAR(190)",
+        "auto": false,
+        "required": false
+      },
+      "category": {
+        "type": "ENUM('complaint','suggestion','refund','technical','account','other')",
+        "auto": false,
+        "required": true
+      },
+      "subject": {
+        "type": "VARCHAR(200)",
+        "auto": false,
+        "required": true
+      },
+      "route_id": {
+        "type": "INT",
+        "auto": false,
+        "required": false
+      },
+      "related_ticket_id": {
+        "type": "BIGINT",
+        "auto": false,
+        "required": false
+      },
+      "priority": {
+        "type": "ENUM('low','normal','high','urgent')",
+        "auto": false,
+        "required": false
+      },
+      "status": {
+        "type": "ENUM('open','in_progress','waiting_customer','resolved','closed')",
+        "auto": false,
+        "required": false
+      },
+      "assigned_to": {
+        "type": "INT",
+        "auto": false,
+        "required": false
+      },
+      "created_at": {
+        "type": "TIMESTAMP",
+        "auto": true,
+        "required": false
+      },
+      "closed_at": {
+        "type": "DATETIME",
+        "auto": false,
+        "required": false
+      }
+    },
+    "pk": [
+      "support_id"
+    ]
+  },
+  "support_messages": {
+    "fields": {
+      "message_id": {
+        "type": "BIGINT",
+        "auto": true,
+        "required": false
+      },
+      "support_id": {
+        "type": "INT",
+        "auto": false,
+        "required": true
+      },
+      "sender_type": {
+        "type": "ENUM('customer','employee')",
+        "auto": false,
+        "required": true
+      },
+      "employee_id": {
+        "type": "INT",
+        "auto": false,
+        "required": false
+      },
+      "body": {
+        "type": "TEXT",
+        "auto": false,
+        "required": true
+      },
+      "created_at": {
+        "type": "TIMESTAMP",
+        "auto": true,
+        "required": false
+      }
+    },
+    "pk": [
+      "message_id"
+    ]
+  },
+  "lost_items": {
+    "fields": {
+      "item_id": {
+        "type": "INT",
+        "auto": true,
+        "required": false
+      },
+      "description": {
+        "type": "VARCHAR(255)",
+        "auto": false,
+        "required": true
+      },
+      "found_vehicle_id": {
+        "type": "INT",
+        "auto": false,
+        "required": false
+      },
+      "found_stop_id": {
+        "type": "INT",
+        "auto": false,
+        "required": false
+      },
+      "found_at": {
+        "type": "DATETIME",
+        "auto": false,
+        "required": true
+      },
+      "stored_location": {
+        "type": "VARCHAR(120)",
+        "auto": false,
+        "required": false
+      },
+      "status": {
+        "type": "ENUM('found','claimed','disposed')",
+        "auto": false,
+        "required": false
+      },
+      "claimed_by_customer_id": {
+        "type": "INT",
+        "auto": false,
+        "required": false
+      },
+      "claimed_at": {
+        "type": "DATETIME",
+        "auto": false,
+        "required": false
+      }
+    },
+    "pk": [
+      "item_id"
+    ]
+  },
+  "audit_log": {
+    "fields": {
+      "log_id": {
+        "type": "BIGINT",
+        "auto": true,
+        "required": false
+      },
+      "actor_type": {
+        "type": "ENUM('customer','employee','system')",
+        "auto": false,
+        "required": true
+      },
+      "actor_id": {
+        "type": "INT",
+        "auto": false,
+        "required": false
+      },
+      "action": {
+        "type": "VARCHAR(100)",
+        "auto": false,
+        "required": true
+      },
+      "entity": {
+        "type": "VARCHAR(60)",
+        "auto": false,
+        "required": false
+      },
+      "entity_id": {
+        "type": "VARCHAR(40)",
+        "auto": false,
+        "required": false
+      },
+      "details": {
+        "type": "JSON",
+        "auto": false,
+        "required": false
+      },
+      "ip_address": {
+        "type": "VARCHAR(45)",
+        "auto": false,
+        "required": false
+      },
+      "created_at": {
+        "type": "TIMESTAMP",
+        "auto": true,
+        "required": false
+      }
+    },
+    "pk": [
+      "log_id"
+    ]
+  },
+  "v_active_tickets": {
+    "fields": {},
+    "pk": []
+  },
+  "v_daily_revenue": {
+    "fields": {},
+    "pk": []
+  },
+  "v_stop_departures": {
+    "fields": {},
+    "pk": []
+  }
+}
