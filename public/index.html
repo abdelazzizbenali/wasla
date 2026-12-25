@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Wasla — Algiers public transport</title
+  ><link rel="stylesheet" href="leaflet.css" /><link
+    rel="stylesheet"
+    href="rider.css"
+  />
+  <body>
+    <header>
+      <div class="wrap">
+        <a class="logo" href="#home"
+          ><svg
+            width="43"
+            height="39"
+            viewBox="0 0 44 38"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="7"
+            stroke-linecap="round"
+          >
+            <path d="M4 9l7 20Q13 34 16 28L24 7M23 23l3 7Q28 34 31 27L40 6" />
+            <path stroke="#f89936" d="M4 9l1 3" /></svg
+          >wasla</a
+        >
+        <nav>
+          <a href="#home">Plan a trip</a><a href="#routes">Routes & schedules</a
+          ><a href="#fares">Tickets & fares</a
+          ><a href="#alerts">Service alerts</a>
+        </nav>
+        <button class="plain" onclick="view('help')" aria-label="Help">
+          <i data-lucide="circle-help"></i></button
+        ><button id="account" onclick="view('account')">Sign in</button
+        ><button
+          class="plain menu"
+          onclick="document.querySelector('nav').classList.toggle('show')"
+        >
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </header>
+    <main></main>
+    <footer>
+      <div class="wrap">
+        <b>Wasla · Algiers</b><a href="#map">Network map</a
+        ><a href="#account">My tickets</a
+        ><a href="#help">Help & lost property</a><span id="notice"></span>
+      </div>
+    </footer>
+    <script src="lucide.min.js"></script>
+    <script src="leaflet.js"></script>
+    <script src="passenger-demo.js"></script>
+    <script src="qrcode.js"></script>
+    <script src="rider.js"></script>
+  </body>
+</html>

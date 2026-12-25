@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>TransitFlow • Operations</title
+  ><link rel="stylesheet" href="style.css" />
+  <body>
+    <aside></aside>
+    <main>
+      <header>
+        <button onclick="document.body.classList.toggle('open')">
+          <i data-lucide="panel-left"></i>
+        </button>
+        <span id="crumb">Workspace</span><span>›</span><b id="current"></b
+        ><button class="search" onclick="lookup()">
+          <i data-lucide="search"></i> Search workspace <kbd>⌘ K</kbd></button
+        ><button onclick="go('service_alerts')">
+          <i data-lucide="bell"></i></button
+        ><strong>AB</strong>
+      </header>
+      <article></article>
+    </main>
+    <dialog></dialog>
+    <script src="lucide.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
